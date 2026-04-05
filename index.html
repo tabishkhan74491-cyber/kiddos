@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiddos International Pre School and Kindergarten</title>
+    <!-- Fonts: Poppins (Headings) & Inter (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Animation -->
+    <div id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <button id="scrollToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Header / Sticky Navbar -->
+    <header id="header">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fas fa-child"></i> Kiddos
+            </div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#facilities">Our Facilities</a></li>
+                    <li><a href="#vision">Our Vision</a></li>
+                    <li><a href="#location">Location</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <a href="#contact" class="btn btn-primary" onclick="openPopup()">Enquiry Now</a>
+                <div class="hamburger"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admission Highlight Strip -->
+    <div class="admission-strip">
+        <p><i class="fas fa-star"></i> Admissions Open for 2026–27 | Secure your child's future today! <i class="fas fa-star"></i></p>
+    </div>
+
+    <!-- Home Section (Hero) -->
+    <section id="home" class="hero">
+        <div class="hero-bg-blobs"></div>
+        <div class="container hero-content">
+            <h1 class="fade-up">Where Learning Begins with <span class="highlight">Joy</span></h1>
+            <p class="fade-up delay-1">Affordable, high-quality premium education for Playgroup to Class 8. Nurturing young minds in a safe and creative environment.</p>
+            <div class="hero-buttons fade-up delay-2">
+                <button class="btn btn-primary btn-lg" onclick="openPopup()">Enquiry Now</button>
+                <a href="#about" class="btn btn-outline btn-lg">Visit School</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notice Board Section (Dynamic) -->
+    <section id="notices" class="section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notice Board</h2>
+                <p>Latest updates and announcements from the Principal's Desk</p>
+            </div>
+            <div class="notice-grid" id="noticeContainer">
+                <!-- Notices injected here by script.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="section bg-light reveal">
+        <div class="container about-container">
+            <div class="about-text">
+                <h2>Welcome to Kiddos Community</h2>
+                <p>We believe that every child is unique and has the potential to achieve greatness. Our curriculum is designed to foster curiosity, creativity, and a lifelong love for learning through hands-on activities and friendly guidance.</p>
+                <ul class="feature-list">
+                    <li><i class="fas fa-heart text-accent"></i> Caring & Professional Teachers</li>
+                    <li><i class="fas fa-puzzle-piece text-accent"></i> Activity-Based Learning</li>
+                    <li><i class="fas fa-shield-alt text-accent"></i> 100% Safe & Secure Environment</li>
+                </ul>
+            </div>
+            <div class="about-image-wrapper">
+                <div class="about-image">
+                    <!-- Placeholder using a clean gradient/icon combo for premium feel without external images -->
+                    <i class="fas fa-chalkboard-teacher placeholder-icon"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Facilities -->
+    <section id="facilities" class="section reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Facilities</h2>
+                <p>Everything your child needs to grow, learn, and play safely.</p>
+            </div>
+            <div class="grid-layout facilities-grid">
+                <div class="card facility-card">
+                    <i class="fas fa-broom"></i>
+                    <h3>Clean Classrooms</h3>
+                    <p>Hygienic, well-ventilated, and spacious rooms designed for focus.</p>
+                </div>
+                <div class="card facility-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Fun Activities</h3>
+                    <p>Art, music, and dance integrated into daily schedules.</p>
+                </div>
+                <div class="card facility-card">
+                    <i class="fas fa-tree"></i>
+                    <h3>Play Area</h3>
+                    <p>Lush green outdoor spaces and safe indoor play zones.</p>
+                </div>
+                <div class="card facility-card">
+                    <i class="fas fa-spa"></i>
+                    <h3>Peaceful Atmosphere</h3>
+                    <p>A calm environment that promotes emotional well-being.</p>
+                </div>
+                <div class="card facility-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Smart Learning</h3>
+                    <p>Interactive digital boards and modern educational tools.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Vision -->
+    <section id="vision" class="section vision-section reveal">
+        <div class="container">
+            <i class="fas fa-quote-left vision-icon"></i>
+            <h2>Our Vision</h2>
+            <p class="vision-text">"To nurture future leaders by providing a joyful, innovative, and holistic educational experience. We strive to empower young minds with the values, knowledge, and confidence needed to shine in a rapidly changing world."</p>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section id="location" class="section bg-light reveal">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Location</h2>
+                <p>Visit our campus to experience the Kiddos difference.</p>
+            </div>
+            <div class="location-wrapper">
+                <div class="map-container">
+                    <!-- Google Map iframe placeholder -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d113911.39169601614!2d-0.241680517565342!3d51.5285582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21de75%3A0x52963a5addd52a99!2sLondon%2C%20UK!5e0!3m2!1sen!2sus!4v1690000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div class="address-details card">
+                    <h3>Campus Address</h3>
+                    <p><i class="fas fa-map-marker-alt"></i>H3H8+25J, New Millat Colony Sec - 3, Millat Colony, Birla Colony, Phulwari Sharif, Patna, Bihar, 801505.</p>
+                    <p><i class="fas fa-clock"></i> Mon - Fri: 8:00 AM - 4:00 PM</p>
+                    <p><i class="fas fa-phone"></i> +91 7033442594</p>
+                    <button class="btn btn-outline" style="margin-top: 1rem; width: 100%;">Get Directions</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us -->
+    <section id="contact" class="section reveal">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>Have questions? We are here to help you through the admission process.</p>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email Us</h4>
+                        <p>admissions@kiddoschool.edu</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <div>
+                        <h4>Call Us</h4>
+                        <p>+91 7033442594</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form-wrapper card">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="c_name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="c_phone" required placeholder="+1 234 567 8900">
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="c_message" rows="4" required placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3><i class="fas fa-child"></i> Kiddos</h3>
+                <p>Where Learning Begins with Joy.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#facilities">Facilities</a></li>
+                    <li><a href="#vision">Vision</a></li>
+                    <li><a href="admin.html">Admin Panel</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Info</h4>
+                <p>123 Education Blvd, Knowledge City</p>
+                <p>Phone: +1 (800) 123-4567</p>
+                <p>Email: info@kiddoschool.edu</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kiddos International Pre School and Kindergarten Community. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- POP-UP ENQUIRY FORM -->
+    <div id="enquiryModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closePopup()">&times;</span>
+            <h2>Enquiry Form</h2>
+            <p>Fill out the form below and our admission counselor will call you.</p>
+            <form id="popupForm">
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input type="text" id="p_name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="p_age" required placeholder="e.g. 4" min="2" max="15">
+                </div>
+                <div class="form-group">
+                    <label>Class Required</label>
+                    <select id="p_class" required>
+                        <option value="" disabled selected>Select Class</option>
+                        <option value="Playgroup">Playgroup</option>
+                        <option value="Nursery">Nursery</option>
+                        <option value="KG">Kindergarten</option>
+                        <option value="Class 1-8">Class 1 to 8</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="p_phone" required placeholder="Enter phone number">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Enquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

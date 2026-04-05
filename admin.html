@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Kiddos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reusing variables from main CSS for consistency */
+        :root {
+            --primary: #4A90E2;
+            --primary-dark: #357ABD;
+            --bg-light: #F7FAFC;
+            --white: #FFFFFF;
+            --text-dark: #2D3748;
+            --text-light: #718096;
+            --font-main: 'Inter', sans-serif;
+            --radius: 12px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: var(--font-main); }
+        body { background-color: var(--bg-light); color: var(--text-dark); min-height: 100vh; }
+
+        /* Login Screen */
+        #loginScreen {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-card h2 { margin-bottom: 2rem; color: var(--text-dark); font-family: 'Poppins', sans-serif;}
+        .login-card input {
+            width: 100%;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .login-card button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .login-card button:hover { background: var(--primary-dark); }
+        #loginError { color: red; margin-top: 1rem; font-size: 0.9rem; display: none; }
+
+        /* Dashboard Screen */
+        #dashboardScreen { display: none; }
+        
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--white);
+            border-right: 1px solid #eee;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 3rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-item {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-item.active { background: var(--primary); color: white; }
+        .nav-item:hover:not(.active) { background: var(--bg-light); color: var(--primary); }
+
+        .logout-btn { margin-top: auto; color: #E53E3E; }
+
+        .main-content {
+            flex: 1;
+            padding: 3rem;
+            background: var(--bg-light);
+        }
+
+        .header { margin-bottom: 2rem; }
+        .header h1 { font-family: 'Poppins', sans-serif; font-size: 2rem; }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .btn-submit {
+            background: var(--primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .notice-list {
+            margin-top: 1rem;
+        }
+
+        .notice-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .notice-item:last-child { border-bottom: none; }
+        .delete-btn { color: #E53E3E; background: none; border: none; cursor: pointer; font-size: 1.2rem; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="loginScreen">
+        <div class="login-card">
+            <h2>Admin Login</h2>
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Email Address" value="principal@gmail.com" required>
+                <input type="password" id="password" placeholder="Password" value="123456" required>
+                <button type="submit">Login</button>
+                <div id="loginError">Invalid credentials.</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboardScreen">
+        <div class="admin-layout">
+            <aside class="sidebar">
+                <div class="sidebar-logo"><i class="fas fa-child"></i> Kiddos</div>
+                <div class="nav-item active"><i class="fas fa-bullhorn"></i> Notices</div>
+                <div class="nav-item"><i class="fas fa-users"></i> Enquiries</div>
+                <div class="nav-item"><i class="fas fa-cog"></i> Settings</div>
+                <div class="nav-item logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</div>
+            </aside>
+            <main class="main-content">
+                <div class="header">
+                    <h1>Notice Board Manager</h1>
+                    <p style="color: var(--text-light)">Add or remove announcements shown on the main website.</p>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Add New Notice</h3>
+                    <form id="noticeForm">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" id="n_title" required placeholder="e.g. Summer Holidays">
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="n_date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="n_desc" rows="3" required placeholder="Brief description..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Publish Notice</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 style="margin-bottom: 1.5rem;">Current Notices</h3>
+                    <div class="notice-list" id="adminNoticeList">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
